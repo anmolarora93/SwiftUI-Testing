@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="AppleSDK" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreaLayoutGuides="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CustomCardView" customModule="SampleUIKitProject" customModuleProvider="target">
+            <connections>
+                <outlet property="view" destination="card-root" id="owner-view"/>
+                <outlet property="titleLabel" destination="card-title" id="owner-title"/>
+                <outlet property="subtitleLabel" destination="card-subtitle" id="owner-subtitle"/>
+                <outlet property="iconImageView" destination="card-icon" id="owner-icon"/>
+                <outlet property="actionButton" destination="card-action" id="owner-action"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="card-root">
+            <rect key="frame" x="0.0" y="0.0" width="350" height="180"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="card-hstack">
+                    <rect key="frame" x="16" y="16" width="318" height="148"/>
+                    <subviews>
+                        <!--Icon-->
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="star.fill" translatesAutoresizingMaskIntoConstraints="NO" id="card-icon">
+                            <rect key="frame" x="0" y="0" width="60" height="148"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="60" id="ci-w"/>
+                            </constraints>
+                            <color key="tintColor" systemColor="systemOrangeColor"/>
+                        </imageView>
+                        <!--Content Stack-->
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="card-vstack">
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Card Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="card-title">
+                                    <fontDescription key="fontDescription" type="UICTFontTextStyleHeadline"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This is a subtitle providing more details about the card content." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="card-subtitle">
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                </label>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="card-spacer">
+                                    <rect key="frame" x="0" y="60" width="242" height="44"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </view>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="card-action">
+                                    <rect key="frame" x="0" y="112" width="242" height="36"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="36" id="ca-h"/>
+                                    </constraints>
+                                    <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                    <state key="normal" title="Learn More"/>
+                                    <connections>
+                                        <action selector="actionButtonTapped:" destination="-1" eventType="touchUpInside" id="ca-action"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="card-hstack" firstAttribute="leading" secondItem="card-root" secondAttribute="leading" constant="16" id="cr1"/>
+                <constraint firstItem="card-root" firstAttribute="trailing" secondItem="card-hstack" secondAttribute="trailing" constant="16" id="cr2"/>
+                <constraint firstItem="card-hstack" firstAttribute="top" secondItem="card-root" secondAttribute="top" constant="16" id="cr3"/>
+                <constraint firstItem="card-root" firstAttribute="bottom" secondItem="card-hstack" secondAttribute="bottom" constant="16" id="cr4"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="card-safe"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.6" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.58431372549019611" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

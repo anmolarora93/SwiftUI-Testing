@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="AppleSDK" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreaLayoutGuides="YES" colorMatched="YES" initialViewController="nav-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="scene-nav">
+            <objects>
+                <navigationController storyboardIdentifier="MainNav" id="nav-001" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="navbar-001">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="login-vc" kind="relationship" relationship="rootViewController" id="seg-001"/>
+                    </connections>
+                </navigationController>
+            </objects>
+        </scene>
+        <!--Login Screen-->
+        <scene sceneID="scene-login">
+            <objects>
+                <viewController storyboardIdentifier="LoginViewController" id="login-vc" customClass="LoginViewController" customModule="SampleUIKitProject" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="login-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="app_logo" translatesAutoresizingMaskIntoConstraints="NO" id="logo-img">
+                                <rect key="frame" x="96.5" y="100" width="200" height="100"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="200" id="logo-w"/>
+                                    <constraint firstAttribute="height" constant="100" id="logo-h"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Welcome Back" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="welcome-lbl">
+                                <rect key="frame" x="96.5" y="220" width="200" height="36"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="28"/>
+                                <color key="textColor" systemColor="labelColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sign in to continue" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="subtitle-lbl">
+                                <rect key="frame" x="96.5" y="266" width="200" height="20"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                            </label>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Email Address" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="email-tf" keyboardType="emailAddress" autocapitalizationType="none">
+                                <rect key="frame" x="40" y="320" width="313" height="44"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <color key="backgroundColor" systemColor="systemFillColor"/>
+                            </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="password-tf" isSecureTextEntry="YES">
+                                <rect key="frame" x="40" y="380" width="313" height="44"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <color key="backgroundColor" systemColor="systemFillColor"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="login-btn">
+                                <rect key="frame" x="40" y="450" width="313" height="50"/>
+                                <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="login-btn-h"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                <state key="normal" title="Sign In"/>
+                                <connections>
+                                    <action selector="loginTapped:" destination="login-vc" eventType="touchUpInside" id="login-action"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="forgot-btn">
+                                <rect key="frame" x="40" y="520" width="313" height="30"/>
+                                <state key="normal" title="Forgot Password?"/>
+                                <connections>
+                                    <action selector="forgotPasswordTapped:" destination="login-vc" eventType="touchUpInside" id="forgot-action"/>
+                                </connections>
+                            </button>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="signup-stack">
+                                <rect key="frame" x="96" y="580" width="200" height="20"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Don't have an account?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="noaccount-lbl">
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="signup-btn">
+                                        <state key="normal" title="Sign Up"/>
+                                        <connections>
+                                            <action selector="signUpTapped:" destination="login-vc" eventType="touchUpInside" id="signup-action"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="logo-img" firstAttribute="centerX" secondItem="login-view" secondAttribute="centerX" id="c1"/>
+                            <constraint firstItem="logo-img" firstAttribute="top" secondItem="login-view" secondAttribute="topMargin" constant="100" id="c2"/>
+                            <constraint firstItem="welcome-lbl" firstAttribute="top" secondItem="logo-img" secondAttribute="bottom" constant="20" id="c3"/>
+                            <constraint firstItem="welcome-lbl" firstAttribute="centerX" secondItem="login-view" secondAttribute="centerX" id="c4"/>
+                            <constraint firstItem="subtitle-lbl" firstAttribute="top" secondItem="welcome-lbl" secondAttribute="bottom" constant="10" id="c5"/>
+                            <constraint firstItem="subtitle-lbl" firstAttribute="centerX" secondItem="login-view" secondAttribute="centerX" id="c6"/>
+                            <constraint firstItem="email-tf" firstAttribute="top" secondItem="subtitle-lbl" secondAttribute="bottom" constant="34" id="c7"/>
+                            <constraint firstItem="email-tf" firstAttribute="leading" secondItem="login-view" secondAttribute="leadingMargin" constant="20" id="c8"/>
+                            <constraint firstItem="login-view" firstAttribute="trailingMargin" secondItem="email-tf" secondAttribute="trailing" constant="20" id="c9"/>
+                            <constraint firstItem="password-tf" firstAttribute="top" secondItem="email-tf" secondAttribute="bottom" constant="16" id="c10"/>
+                            <constraint firstItem="password-tf" firstAttribute="leading" secondItem="email-tf" secondAttribute="leading" id="c11"/>
+                            <constraint firstItem="password-tf" firstAttribute="trailing" secondItem="email-tf" secondAttribute="trailing" id="c12"/>
+                            <constraint firstItem="login-btn" firstAttribute="top" secondItem="password-tf" secondAttribute="bottom" constant="26" id="c13"/>
+                            <constraint firstItem="login-btn" firstAttribute="leading" secondItem="email-tf" secondAttribute="leading" id="c14"/>
+                            <constraint firstItem="login-btn" firstAttribute="trailing" secondItem="email-tf" secondAttribute="trailing" id="c15"/>
+                            <constraint firstItem="forgot-btn" firstAttribute="top" secondItem="login-btn" secondAttribute="bottom" constant="20" id="c16"/>
+                            <constraint firstItem="forgot-btn" firstAttribute="centerX" secondItem="login-view" secondAttribute="centerX" id="c17"/>
+                            <constraint firstItem="signup-stack" firstAttribute="top" secondItem="forgot-btn" secondAttribute="bottom" constant="30" id="c18"/>
+                            <constraint firstItem="signup-stack" firstAttribute="centerX" secondItem="login-view" secondAttribute="centerX" id="c19"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="login-safe"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Login" id="login-navitem"/>
+                    <connections>
+                        <segue destination="home-vc" kind="show" identifier="showHome" id="seg-home"/>
+                    </connections>
+                </viewController>
+            </objects>
+        </scene>
+        <!--Home Screen (Dashboard)-->
+        <scene sceneID="scene-home">
+            <objects>
+                <viewController storyboardIdentifier="HomeViewController" id="home-vc" customClass="HomeViewController" customModule="SampleUIKitProject" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="home-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="home-scroll">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="home-stack">
+                                        <rect key="frame" x="20" y="20" width="353" height="800"/>
+                                        <subviews>
+                                            <!--User Greeting-->
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Good Morning, John!" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="greeting-lbl">
+                                                <fontDescription key="fontDescription" type="UICTFontTextStyleLargeTitle"/>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                            </label>
+                                            <!--Stats Card-->
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="stats-card">
+                                                <rect key="frame" x="0" y="56" width="353" height="120"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="stats-stack">
+                                                        <rect key="frame" x="16" y="16" width="321" height="88"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stat1-stack">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="142" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="stat1-val">
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                                        <color key="textColor" systemColor="systemBlueColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tasks" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="stat1-title">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stat2-stack">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="28" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="stat2-val">
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                                        <color key="textColor" systemColor="systemGreenColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Projects" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="stat2-title">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="stat3-stack">
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="96%" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="stat3-val">
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                                        <color key="textColor" systemColor="systemOrangeColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Complete" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="stat3-title">
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="stats-stack" firstAttribute="leading" secondItem="stats-card" secondAttribute="leading" constant="16" id="sc1"/>
+                                                    <constraint firstItem="stats-card" firstAttribute="trailing" secondItem="stats-stack" secondAttribute="trailing" constant="16" id="sc2"/>
+                                                    <constraint firstItem="stats-stack" firstAttribute="top" secondItem="stats-card" secondAttribute="top" constant="16" id="sc3"/>
+                                                    <constraint firstItem="stats-card" firstAttribute="bottom" secondItem="stats-stack" secondAttribute="bottom" constant="16" id="sc4"/>
+                                                    <constraint firstAttribute="height" constant="120" id="sc5"/>
+                                                </constraints>
+                                            </view>
+                                            <!--Recent Activity Label-->
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Recent Activity" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="recent-lbl">
+                                                <fontDescription key="fontDescription" type="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                            </label>
+                                            <!--Activity Table-->
+                                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="insetGrouped" separatorStyle="singleLine" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="activity-table">
+                                                <rect key="frame" x="0" y="240" width="353" height="300"/>
+                                                <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="300" id="table-h"/>
+                                                </constraints>
+                                            </tableView>
+                                            <!--Quick Actions-->
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="actions-stack">
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="action1-btn">
+                                                        <state key="normal" title="New Task" image="plus.circle.fill"/>
+                                                        <connections>
+                                                            <action selector="newTaskTapped:" destination="home-vc" eventType="touchUpInside" id="action1"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="action2-btn">
+                                                        <state key="normal" title="Reports" image="chart.bar.fill"/>
+                                                        <connections>
+                                                            <action selector="reportsTapped:" destination="home-vc" eventType="touchUpInside" id="action2"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="home-stack" firstAttribute="leading" secondItem="home-scroll" secondAttribute="leading" constant="20" id="hs1"/>
+                                    <constraint firstItem="home-scroll" firstAttribute="trailing" secondItem="home-stack" secondAttribute="trailing" constant="20" id="hs2"/>
+                                    <constraint firstItem="home-stack" firstAttribute="top" secondItem="home-scroll" secondAttribute="top" constant="20" id="hs3"/>
+                                    <constraint firstItem="home-scroll" firstAttribute="bottom" secondItem="home-stack" secondAttribute="bottom" constant="20" id="hs4"/>
+                                    <constraint firstItem="home-stack" firstAttribute="width" secondItem="home-scroll" secondAttribute="width" constant="-40" id="hs5"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="home-scroll" firstAttribute="leading" secondItem="home-safe" secondAttribute="leading" id="hv1"/>
+                            <constraint firstItem="home-safe" firstAttribute="trailing" secondItem="home-scroll" secondAttribute="trailing" id="hv2"/>
+                            <constraint firstItem="home-scroll" firstAttribute="top" secondItem="home-safe" secondAttribute="top" id="hv3"/>
+                            <constraint firstItem="home-safe" firstAttribute="bottom" secondItem="home-scroll" secondAttribute="bottom" id="hv4"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="home-safe"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Dashboard" id="home-navitem"/>
+                    <connections>
+                        <segue destination="profile-vc" kind="show" identifier="showProfile" id="seg-profile"/>
+                        <segue destination="settings-vc" kind="show" identifier="showSettings" id="seg-settings"/>
+                    </connections>
+                </viewController>
+            </objects>
+        </scene>
+        <!--Profile Screen-->
+        <scene sceneID="scene-profile">
+            <objects>
+                <viewController storyboardIdentifier="ProfileViewController" id="profile-vc" customClass="ProfileViewController" customModule="SampleUIKitProject" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="profile-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="profile-scroll">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="profile-stack">
+                                        <subviews>
+                                            <!--Profile Image-->
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="person.circle.fill" translatesAutoresizingMaskIntoConstraints="NO" id="profile-img">
+                                                <rect key="frame" x="126.5" y="0" width="140" height="140"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="140" id="pi-w"/>
+                                                    <constraint firstAttribute="height" constant="140" id="pi-h"/>
+                                                </constraints>
+                                            </imageView>
+                                            <!--Name-->
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="John Doe" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="name-lbl">
+                                                <fontDescription key="fontDescription" type="UICTFontTextStyleTitle1"/>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                            </label>
+                                            <!--Email-->
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="john.doe@email.com" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="email-lbl">
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            </label>
+                                            <!--Edit Profile Button-->
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="editprofile-btn">
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="ep-h"/>
+                                                    <constraint firstAttribute="width" constant="200" id="ep-w"/>
+                                                </constraints>
+                                                <state key="normal" title="Edit Profile"/>
+                                                <connections>
+                                                    <action selector="editProfileTapped:" destination="profile-vc" eventType="touchUpInside" id="ep-action"/>
+                                                </connections>
+                                            </button>
+                                            <!--Info Section-->
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="info-stack">
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="phone-row">
+                                                        <subviews>
+                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="phone.fill" translatesAutoresizingMaskIntoConstraints="NO" id="phone-icon">
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="24" id="phi-w"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="+1 (555) 123-4567" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="phone-lbl">
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="location-row">
+                                                        <subviews>
+                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="mappin.circle.fill" translatesAutoresizingMaskIntoConstraints="NO" id="loc-icon">
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="24" id="li-w"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="San Francisco, CA" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="location-lbl">
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <!--Activity Toggle-->
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="notif-row">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Email Notifications" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="notif-lbl">
+                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                    </label>
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="notif-switch">
+                                                        <connections>
+                                                            <action selector="notificationToggled:" destination="profile-vc" eventType="valueChanged" id="notif-action"/>
+                                                        </connections>
+                                                    </switch>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="profile-stack" firstAttribute="top" secondItem="profile-scroll" secondAttribute="top" constant="30" id="ps1"/>
+                                    <constraint firstItem="profile-stack" firstAttribute="centerX" secondItem="profile-scroll" secondAttribute="centerX" id="ps2"/>
+                                    <constraint firstItem="profile-stack" firstAttribute="width" secondItem="profile-scroll" secondAttribute="width" constant="-40" id="ps3"/>
+                                    <constraint firstItem="profile-scroll" firstAttribute="bottom" secondItem="profile-stack" secondAttribute="bottom" constant="30" id="ps4"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="profile-scroll" firstAttribute="leading" secondItem="profile-safe" secondAttribute="leading" id="pv1"/>
+                            <constraint firstItem="profile-safe" firstAttribute="trailing" secondItem="profile-scroll" secondAttribute="trailing" id="pv2"/>
+                            <constraint firstItem="profile-scroll" firstAttribute="top" secondItem="profile-safe" secondAttribute="top" id="pv3"/>
+                            <constraint firstItem="profile-safe" firstAttribute="bottom" secondItem="profile-scroll" secondAttribute="bottom" id="pv4"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="profile-safe"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Profile" id="profile-navitem"/>
+                </viewController>
+            </objects>
+        </scene>
+        <!--Settings Screen-->
+        <scene sceneID="scene-settings">
+            <objects>
+                <viewController storyboardIdentifier="SettingsViewController" id="settings-vc" customClass="SettingsViewController" customModule="SampleUIKitProject" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="settings-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="insetGrouped" separatorStyle="singleLine" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="settings-table">
+                                <rect key="frame" x="0" y="0" width="393" height="852"/>
+                                <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                            </tableView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="settings-stack">
+                                <subviews>
+                                    <!--Dark Mode Toggle-->
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="darkmode-row">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Dark Mode" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="darkmode-lbl">
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="darkmode-switch"/>
+                                        </subviews>
+                                    </stackView>
+                                    <!--Font Size Slider-->
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="fontsize-col">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Font Size" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fontsize-lbl">
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            </label>
+                                            <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minimumValue="0" maximumValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="fontsize-slider"/>
+                                        </subviews>
+                                    </stackView>
+                                    <!--Language Picker-->
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="lang-row">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Language" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lang-lbl">
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            </label>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="lang-segment">
+                                                <segments>
+                                                    <segment title="English"/>
+                                                    <segment title="Spanish"/>
+                                                    <segment title="French"/>
+                                                </segments>
+                                            </segmentedControl>
+                                        </subviews>
+                                    </stackView>
+                                    <!--Log Out Button-->
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="logout-btn">
+                                        <color key="backgroundColor" systemColor="systemRedColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="lo-h"/>
+                                        </constraints>
+                                        <state key="normal" title="Log Out"/>
+                                        <connections>
+                                            <action selector="logoutTapped:" destination="settings-vc" eventType="touchUpInside" id="logout-action"/>
+                                        </connections>
+                                    </button>
+                                    <!--App Version Label-->
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Version 1.0.0 (Build 42)" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="version-lbl">
+                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                        <color key="textColor" systemColor="tertiaryLabelColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="settings-stack" firstAttribute="top" secondItem="settings-safe" secondAttribute="top" constant="20" id="sv1"/>
+                            <constraint firstItem="settings-stack" firstAttribute="leading" secondItem="settings-safe" secondAttribute="leading" constant="20" id="sv2"/>
+                            <constraint firstItem="settings-safe" firstAttribute="trailing" secondItem="settings-stack" secondAttribute="trailing" constant="20" id="sv3"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="settings-safe"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Settings" id="settings-navitem"/>
+                </viewController>
+            </objects>
+        </scene>
+        <!--Detail Screen-->
+        <scene sceneID="scene-detail">
+            <objects>
+                <viewController storyboardIdentifier="DetailViewController" id="detail-vc" customClass="DetailViewController" customModule="SampleUIKitProject" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="detail-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-scroll">
+                                <rect key="frame" x="0" y="0" width="393" height="852"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="detail-stack">
+                                        <subviews>
+                                            <!--Hero Image-->
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="hero_image" translatesAutoresizingMaskIntoConstraints="NO" id="hero-img">
+                                                <rect key="frame" x="0" y="0" width="353" height="200"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="200" id="hi-h"/>
+                                                </constraints>
+                                            </imageView>
+                                            <!--Title-->
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Project Alpha" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="detail-title">
+                                                <fontDescription key="fontDescription" type="UICTFontTextStyleTitle1"/>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                            </label>
+                                            <!--Date and Status-->
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="meta-stack">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Created: Jan 15, 2025" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="date-lbl">
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    </label>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="spacer1">
+                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    </view>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Active" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="status-lbl">
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="12"/>
+                                                        <color key="textColor" systemColor="systemGreenColor"/>
+                                                        <color key="backgroundColor" red="0.0" green="0.8" blue="0.0" alpha="0.15" colorSpace="calibratedRGB"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <!--Description-->
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="This is a detailed description of the project. It contains information about the scope, timeline, and key objectives that need to be accomplished by the team." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="desc-lbl">
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                            </label>
+                                            <!--Progress-->
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="progress-col">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Progress" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="progress-lbl">
+                                                        <fontDescription key="fontDescription" type="UICTFontTextStyleHeadline"/>
+                                                    </label>
+                                                    <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" value="0.75" translatesAutoresizingMaskIntoConstraints="NO" id="progress-bar"/>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="75% Complete" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFitWidth="NO" translatesAutoresizingMaskIntoConstraints="NO" id="progress-pct">
+                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <!--Action Buttons-->
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="detail-actions">
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="share-btn">
+                                                        <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="sh-h"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Share"/>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="delete-btn">
+                                                        <color key="backgroundColor" systemColor="systemRedColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="44" id="del-h"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Delete"/>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="detail-stack" firstAttribute="leading" secondItem="detail-scroll" secondAttribute="leading" constant="20" id="ds1"/>
+                                    <constraint firstItem="detail-scroll" firstAttribute="trailing" secondItem="detail-stack" secondAttribute="trailing" constant="20" id="ds2"/>
+                                    <constraint firstItem="detail-stack" firstAttribute="top" secondItem="detail-scroll" secondAttribute="top" constant="0" id="ds3"/>
+                                    <constraint firstItem="detail-scroll" firstAttribute="bottom" secondItem="detail-stack" secondAttribute="bottom" constant="20" id="ds4"/>
+                                    <constraint firstItem="detail-stack" firstAttribute="width" secondItem="detail-scroll" secondAttribute="width" constant="-40" id="ds5"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="detail-scroll" firstAttribute="leading" secondItem="detail-safe" secondAttribute="leading" id="dv1"/>
+                            <constraint firstItem="detail-safe" firstAttribute="trailing" secondItem="detail-scroll" secondAttribute="trailing" id="dv2"/>
+                            <constraint firstItem="detail-scroll" firstAttribute="top" secondItem="detail-view" secondAttribute="top" id="dv3"/>
+                            <constraint firstItem="detail-safe" firstAttribute="bottom" secondItem="detail-scroll" secondAttribute="bottom" id="dv4"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="detail-safe"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Details" id="detail-navitem"/>
+                </viewController>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.6" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
